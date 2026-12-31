@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Наталі 33</title>
+<meta name="claude:search" content="Сайт-подарунок на день народження: світлий вступ із золотим бантом і салютами, фотоісторія з підписами та різними переходами між кадрами, привітання і мозаїка всіх фото. Birthday photo story greeting page with a gold bow and golden fireworks.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Rubik:wght@400;500&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffaf0;--ink:#4a1230;--soft:#8a4a5e;--gold:#b3932a;--g:linear-gradient(160deg,#f8ebb4,#d4af37);--blush:#fbdcdc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+button{font:500 17px Rubik,system-ui,sans-serif;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--g);color:#3a0d25;border-radius:99px;padding:16px 32px;min-height:56px;box-shadow:0 8px 22px #a38a2c55,inset 0 1px 0 #fff9}
+.party{position:relative;overflow:hidden;background:linear-gradient(#fffdf8,#fff6ec 60%,#fdeae6)}
+.party>*{position:relative}
+.party>.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf{position:absolute;top:-20px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,112vh) rotate(720deg)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#intro{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 20px 36px;gap:16px}
+#intro h1{font-size:clamp(23px,6.6vw,42px);max-width:18ch;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+#intro p{margin:0;color:var(--soft)}
+#intro .go{z-index:6}
+#bow{height:min(46vh,440px);width:100%;overflow:visible;cursor:pointer;touch-action:manipulation}
+#bow g{transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .6s}
+.lp,.kn{transform-origin:200px 120px}.tl{transform-origin:200px 130px}.bd{transform-origin:200px 120px}
+.s1 .lp{transform:scale(.86,.92)}.s1 .tl{transform:scaleY(1.08)}
+.s2 .lp{transform:scale(.64,.78) rotate(-3deg)}.s2 .tl{transform:scaleY(1.17)}.s2 .kn{transform:scale(.9) rotate(6deg)}
+#bow.s3 g g{transition-timing-function:ease-in}
+.s3 .lp{transform:scale(.05,.3);opacity:0}.s3 .kn{transform:scale(0);opacity:0}.s3 .tl{transform:translateY(150px);opacity:0}.s3 .bd{transform:scaleX(0);opacity:0}
+</style>
+<section id="intro" class="party">
+  <svg id="bow" viewBox="0 0 400 320" role="img" aria-label="Золотий бант"></svg>
+  <h1 id="say">Сьогодні весь світ чекає на свято</h1>
+  <p id="sub">Кажуть, що це через Новий рік.</p>
+  <button class="go" id="fire">Потягнути за стрічку</button>
+</section>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+#story{position:fixed;inset:0;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:10}
+#bar{display:flex;gap:3px;padding:12px 14px}
+#bar i{flex:1;height:4px;border-radius:4px;background:#e9d7b4}#bar i.on{background:var(--g)}
+#stage{position:relative;overflow:hidden;perspective:1400px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ly{position:absolute;inset:0;background-size:cover;background-position:center;backface-visibility:hidden;overflow:hidden}
+.ly::before{content:'';position:absolute;inset:0;background:#fff7e88c}
+.ly img{position:absolute;inset:0;margin:auto;max-width:calc(100% - 28px);max-height:calc(100% - 28px);border:6px solid #fff;box-shadow:0 10px 30px #4a123040;pointer-events:none}
+#cap{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:8px;padding:12px 14px 20px;height:164px;background:#fffdf8}
+#cap div{text-align:center}
+#cap h2{font-size:clamp(17px,4.6vw,24px);font-weight:600}
+#cap p{margin:6px auto 0;max-width:34ch;font:600 25px/1.15 Caveat,cursive;color:#7d661a;text-wrap:balance}
+#cap button{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #d4af37;display:grid;place-items:center}
+#cap #nx{background:var(--g);color:#3a0d25}
+#cap svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section id="story" hidden aria-label="Фотоісторія">
+  <div id="bar"></div>
+  <div id="stage"></div>
+  <div id="cap">
+    <button id="pv" aria-label="Попереднє фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div aria-live="polite"><h2 id="pl"></h2><p id="tx"></p></div>
+    <button id="nx" aria-label="Наступне фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<style>
+#end header{min-height:78vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:90px 24px 56px}
+#end header b{font:800 clamp(130px,44vw,290px)/.95 Unbounded,sans-serif;letter-spacing:-.05em;padding-right:.05em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px #a38a2c55)}
+#end header h2{font-size:clamp(28px,8vw,50px);margin-top:16px}
+#let{padding:30px 16px 56px;background:#fdeae6}
+#let div{position:relative;z-index:6;max-width:660px;margin:auto;padding:84px 26px 40px;font-size:19px;background:#fff;border-radius:6px;box-shadow:0 14px 40px #4a12301f}
+#lb{position:absolute;width:120px;left:50%;top:-34px;margin-left:-60px}
+#let p{margin:0 0 18px}#let .sg{font:600 38px/1.1 Caveat,cursive;color:#8a701c;margin:28px 0 0}
+#mos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:28px 14px;background:#fdeae6}
+#mos button{padding:0;min-height:0;aspect-ratio:1;overflow:hidden;}
+#mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}#mos button:hover img{transform:scale(1.08)}
+#end footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:28px 20px 52px;background:#fdeae6}
+#end footer .b{border-radius:99px;padding:16px 26px;background:#fff;box-shadow:inset 0 0 0 2px #d4af37}
+</style>
+<main id="end" hidden>
+  <header class="party"><b>33</b><h2>З днем народження, Наталю!</h2></header>
+  <section id="let"><div><svg id="lb" viewBox="0 0 400 320" aria-hidden="true"></svg>
+    <p>Я передивився ці фото й зрозумів просту річ: неважливо, Львів це, Прага чи звичайна піцерія. Де ти, там добре.</p>
+    <p>Дякую тобі за каву, за розмови, за всі наші прогулянки. І за те, що ти в мене є.</p>
+    <p>Хай цей рік принесе тобі людей, які тебе люблять, дороги, якими хочеться їхати, і багато причин усміхатися так, як на цих фото.</p>
+    <p>А опівночі, коли всі загадуватимуть бажання, загадай два: одне на Новий рік, а друге на свій день народження.</p>
+    <p class="sg">Обіймаю, твій брат Назар</p>
+  </div></section>
+  <section id="mos" aria-label="Усі фото"></section>
+  <footer><button class="go" id="more">Ще салют</button><button class="b" id="again">Дивитися спочатку</button></footer>
+</main>
+
+<script>
+{
+// ===== ПІДПИСИ: [файл, місце, текст, перехід] — тут можна все змінити =====
+const P=[
+['semya','Львів','Наші за одним столом. Звідси й почнемо.','iris'],
+['yalyny','Ти і я','Обоє при параді.','doors'],
+['rodyna','У родинному колі','Усі свої в одному кадрі.','drop'],
+['buket','Вечір із букетом','Квіти гарні, але головне тут не вони.','petals'],
+['dzvin','','','film'],
+['pizza','Піца з бабусею','Найкраща компанія для кави й піци.','fan'],
+['terasa','Кава на терасі','Пледи напоготові, ми з тобою теж.','blinds'],
+['lito','Літо з друзями','Чотири склянки, чотири усмішки.','tiles'],
+['ozero','Захід сонця біля озера','Ти, я і цілий вікінгський корабель.','sun'],
+['okulyary','У темних окулярах','Просто готова обкладинка журналу.','flash'],
+['shuba','У білому','А це другий номер того самого журналу.','page'],
+['syne','Кава під синім деревом','Хтось п\'є каву, а ти робиш це красиво.','iris'],
+['tyn','Прага, Староместська площа','Тинський храм старався, але фото все одно про тебе.','doors'],
+['melnik','Мельник','Кава в руці, і ціла площа твоя.','diag'],
+['hallo','Гелловін','Найдобріша відьма з усіх, кого я знаю.','bats'],
+['sup','Обід удвох','Локшина почекає, спершу фото.','fan'],
+['zupynka','Прага, зупинка Zamenhofova','Шопінг удався: руки зайняті, настрій чудовий.','film'],
+['kava','Пауза на каву','Цей погляд я впізнаю будь-де.','zoom'],
+['tort','Кафе','Я за ноутбуком, ти з книжкою, а торт зникає.','page'],
+['slavia','Прага, Café Slavia','Градчани у вікні, ти поруч.','blinds'],
+['selfi','Просто ми','Без приводу й без пам\'яток архітектури.','flash'],
+['pariz','Прага, Pařížská','Вогників багато, а сяєш ти.','star'],
+['troye','Прага, різдвяний ярмарок','Утрьох біля ялинки на Староместській.','tiles'],
+['mist','Прага, Карлів міст','Пізно, мокро, майже нікого. Тільки ми й Градчани.','diag'],
+['snih','Сніг і ялинка','Зима тобі дуже личить.','snow']];
+
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ----- золоті салюти -----
+const cv=$('sky'),c=cv.getContext('2d');let W,H,ps=[],run=0,auto=0,num=[];
+const cols=['#d4af37','#a38a2c','#ead36b','#dfc355','#bb9c30'];
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',()=>{size();if(num.length)make33()});
+const R=(a,b)=>a+Math.random()*(b-a);
+function burst(x,y){const a=cols[R(0,5)|0],b=cols[R(0,5)|0],k=R(3.6,5.6),ring=Math.random()<.4;for(let i=0;i<80;i++){const t=R(0,6.283),v=ring&&i%2?k:k*Math.sqrt(Math.random());ps.push({x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,l:1,d:R(.008,.016),c:i%3?a:b,s:R(1.6,3.2),g:i%4==0})}}
+function rocket(x=R(W*.1,W*.9),y=R(H*.1,H*.42)){if(calm)return;ps.push({r:1,x,y:H,ty:y,vx:0,vy:-Math.sqrt(2*.16*(H-y)),l:1,d:0,c:'#d4af37',s:3});start()}
+function make33(){const B=$('bow').getBoundingClientRect(),cy=B.top+B.height*.5;const o=document.createElement('canvas'),w=Math.min(W*.86,560),h=w*.62;o.width=w;o.height=h;const g=o.getContext('2d');g.font='800 '+w*.56+'px Unbounded,Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('33',w/2,h/2);const D=g.getImageData(0,0,w|0,h|0).data,st=Math.max(5,w/64|0),x0=(W-w)/2,y0=cy-h/2;num=[];for(let y=0;y<h;y+=st)for(let x=0;x<w;x+=st)if(D[((y|0)*(w|0)+(x|0))*4+3]>120)num.push({x:W/2,y:cy,tx:x0+x,ty:y0+y,c:cols[(x+y)/st%5|0],p:R(0,6)});start()}
+function tick(){
+ c.clearRect(0,0,W,H);const now=performance.now();
+ if(auto&&Math.random()<.011)rocket();
+ ps=ps.filter(p=>p.l>0);
+ for(const p of ps){if(p.r){p.vy+=.16;p.y+=p.vy;if(p.vy>-.6||p.y<=p.ty){p.l=0;burst(p.x,p.y)}}
+  else{p.vx*=.975;p.vy=p.vy*.975+.045;p.x+=p.vx;p.y+=p.vy;p.l-=p.d}
+  c.globalAlpha=Math.max(0,p.l);c.strokeStyle=p.c;if(p.g){const z=p.s*(1.5+Math.sin(now/90+p.s*9)),X=p.x,Y=p.y;c.fillStyle=p.c;c.beginPath();c.moveTo(X,Y-z);c.quadraticCurveTo(X,Y,X+z,Y);c.quadraticCurveTo(X,Y,X,Y+z);c.quadraticCurveTo(X,Y,X-z,Y);c.quadraticCurveTo(X,Y,X,Y-z);c.fill()}else{c.lineWidth=p.s;c.lineCap='round';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*3.4,p.y-p.vy*3.4);c.stroke()}}
+ for(const p of num){p.x+=(p.tx-p.x)*.07;p.y+=(p.ty-p.y)*.07;c.globalAlpha=calm?1:.72+.28*Math.sin(now/260+p.p);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,2.5,0,7);c.fill()}
+ c.globalAlpha=1;
+ if(ps.length||num.length||auto)requestAnimationFrame(tick);else run=0}
+function start(){if(!run){run=1;requestAnimationFrame(tick)}}
+
+// ----- бант і конфеті -----
+{
+const gd='<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ebb4"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a38a2c"/></linearGradient><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f6d3d3"/></linearGradient><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#fbd3d4"/><stop offset="1" stop-color="#e9a3aa"/></linearGradient></defs>';
+const bg='<defs><linearGradient id="b1" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset=".28" stop-color="#ecd27a"/><stop offset=".55" stop-color="#d4af37"/><stop offset=".78" stop-color="#f3df95"/><stop offset="1" stop-color="#b8982f"/></linearGradient><linearGradient id="b2" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#cbaa40"/><stop offset=".6" stop-color="#a88a2a"/><stop offset="1" stop-color="#80671a"/></linearGradient><linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88a2a"/><stop offset=".18" stop-color="#d4af37"/><stop offset=".5" stop-color="#f5e5a6"/><stop offset=".8" stop-color="#d9b84c"/><stop offset="1" stop-color="#c2a035"/></linearGradient><linearGradient id="b4" x1="0" x2="1"><stop offset="0" stop-color="#b8982f"/><stop offset=".4" stop-color="#fff3c4"/><stop offset="1" stop-color="#b8982f"/></linearGradient><linearGradient id="b5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8ebb4"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs>';
+const loop='<path d="M198 112C170 62 112 14 62 22 16 30 8 84 20 124c10 34 46 50 88 40 40-10 72-26 90-38z" fill="url(#b1)"/><path d="M176 114C146 82 104 56 72 62 46 68 42 96 50 116c8 18 30 24 56 18 30-6 54-12 70-20z" fill="url(#b2)"/><path d="M50 116c-8-20-4-48 22-54 20-4 44 6 66 20-28-8-50-8-64 2-14 9-20 20-24 32z" fill="#80671a" opacity=".35"/><path d="M196 116C160 74 116 38 74 34M194 122c-34 18-70 30-104 30" fill="none" stroke="#fffbe8" stroke-width="2.5" stroke-linecap="round" opacity=".75"/><path d="M198 114c-18-8-34-20-46-34 6 16 14 28 26 37zM198 124c-20 3-36 9-52 20 18-4 34-9 52-17z" fill="#8f7422" opacity=".55"/>';
+const tail='<path d="M186 128C176 184 142 232 92 284l36-3 12 32c40-52 66-112 68-178z" fill="url(#b3)"/><path d="M198 136c-6 60-30 112-66 158" fill="none" stroke="#fffbe8" stroke-width="2" opacity=".65"/><path d="M188 132c-6 40-22 74-46 104 30-26 48-60 54-102z" fill="#8f7422" opacity=".4"/>';
+const mir=x=>`<g transform="translate(400 0) scale(-1 1)">${x}</g>`;
+const bow=band=>bg+(band?'<g class="bd"><rect x="-700" y="104" width="1800" height="32" fill="url(#b5)"/><path d="M-700 109h1800M-700 131h1800" stroke="#fffbe8" stroke-width="1.5" opacity=".8"/></g>':'')+`<g class="tl">${tail}${mir(tail)}</g><g class="lp">${loop}${mir(loop)}</g><g class="kn"><path d="M176 96c14-9 34-9 48 0 7 14 7 34 0 48-14 9-34 9-48 0-7-14-7-34 0-48z" fill="url(#b4)"/><path d="M186 97c-5 15-5 31 0 46M200 94c-2 17-2 35 0 52M214 97c5 15 5 31 0 46" fill="none" stroke="#8f7422" stroke-width="1.6" opacity=".45"/></g>`;
+$('bow').innerHTML=bow(1);$('bow').onclick=()=>shots<3&&$('fire').click();
+$('lb').innerHTML=bow(0).replace(/b([1-5])\b/g,'c$1');
+for(const e of document.querySelectorAll('.party')){
+ const d=document.createElement('div');d.className='deco';
+ d.innerHTML=Array.from({length:9},()=>`<i class="cf" style="left:${R(0,100)}%;width:${R(5,10)}px;height:${R(7,14)}px;border-radius:${Math.random()<.4?'50%':'2px'};background:${['#d4af37','#ead36b','#f3b5bb','#e88f9b'][R(0,4)|0]};animation-duration:${R(9,18)}s;animation-delay:-${R(0,18)}s${calm?`;top:${R(8,95)}%`:''}"></i>`).join('');
+ e.prepend(d)}
+}
+
+// ----- вступ -----
+let shots=0;auto=calm?0:1;if(auto){rocket();start()}
+const S=[['Ще трохи!','Гарно зав\'язано, правда?','Потягнути ще'],['Майже розв\'язали','Готова?','Потягнути востаннє'],['Але ми знаємо: це через тебе, Наталю','31 грудня, твій день.','Відкрити подарунок']];
+$('fire').onclick=()=>{
+ if(shots>2)return open_(0);
+ $('bow').setAttribute('class','s'+(shots+1));const [a,b,d]=S[shots++];
+ for(let i=0;i<shots*2-1;i++)setTimeout(rocket,i*190);
+ $('say').textContent=a;$('sub').textContent=b;$('fire').textContent=d;
+ if(shots==3){auto=0;document.fonts?.load('800 100px Unbounded','33').finally(()=>setTimeout(()=>{if($('story').hidden&&$('end').hidden)make33()},calm?0:1100))}
+};
+
+// ----- фотоісторія -----
+const st=$('stage');let cur=-1,busy=null;
+$('bar').innerHTML=P.map(()=>'<i></i>').join('');
+const pre=i=>{if(P[i]){const m=new Image;m.src='img/'+P[i][0]+'.jpg'}};
+function layer(i){const d=document.createElement('div');d.className='ly';d.style.backgroundImage=`url(img/s/${P[i][0]}.jpg)`;const m=new Image;m.src=`img/${P[i][0]}.jpg`;m.alt=P[i][1]+'. '+P[i][2];d.append(m);return d}
+const E='cubic-bezier(.7,0,.2,1)',O='cubic-bezier(.2,.8,.2,1)';
+const A=(e,k,ms,o={})=>e.animate(k,{duration:ms,easing:E,fill:'both',...o});
+// розрізає шар на шматки, кожен рухається окремо
+function cut(el,nx,ny,fn){const a=[];for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const q=el.cloneNode(true),l=100*x/nx,t=100*y/ny,r=100-100*(x+1)/nx,b=100-100*(y+1)/ny;q.dataset.tmp=1;q.style.clipPath=`inset(${t}% ${r-.05}% ${b-.05}% ${l}%)`;q.style.transformOrigin=`${l+50/nx}% ${t+50/ny}%`;st.append(q);a.push(fn(q,x,y))}el.style.visibility='hidden';return a}
+const poly=(n,r1,r2,rot=0)=>'polygon('+Array.from({length:n*2},(_,i)=>{const r=i%2?r2:r1,t=Math.PI*i/n+rot-Math.PI/2;return `calc(50% + ${(Math.cos(t)*r).toFixed(1)}vmax) calc(50% + ${(Math.sin(t)*r).toFixed(1)}vmax)`}).join()+')';
+const shape=(n,k,rot)=>(o,w)=>[A(w,[{clipPath:poly(n,0,0,-rot)},{clipPath:poly(n,28,28*k,0),offset:.5},{clipPath:poly(n,170/k,170,rot)}],1200,{easing:'ease-in-out'})];
+function flakes(n,make,ms){return Array.from({length:n},()=>{const s=document.createElement('div');s.dataset.tmp=1;s.style.cssText='position:absolute;pointer-events:none;left:'+R(-5,100)+'%';make(s);st.append(s);return A(s,s.kf,ms*R(.7,1),{easing:'linear',delay:R(0,ms*.25)})})}
+const T={
+ iris:(o,w)=>[A(w,[{clipPath:'circle(0% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)'}],1000),A(o,[{transform:'none'},{transform:'scale(1.25)'}],1000)],
+ doors:(o,w)=>[...cut(o,2,1,(q,x)=>{q.style.transformOrigin=x?'100% 50%':'0% 50%';return A(q,[{transform:'none'},{transform:`rotateY(${x?88:-88}deg)`}],1000)}),A(w,[{transform:'scale(.8)'},{transform:'none'}],1000)],
+ drop:(o,w)=>[A(w,[{transform:'translateY(-115%) rotate(-14deg)'},{transform:'translateY(3%) rotate(2deg)',offset:.65},{transform:'none'}],1000,{easing:'ease-out'}),A(o,[{opacity:1},{opacity:1,offset:.6},{opacity:0}],1000)],
+ petals:shape(6,.55,.7), star:shape(5,.45,1),
+ film:(o,w,d)=>[A(o,[{transform:'none'},{transform:`translateX(${-104*d}%)`}],850),A(w,[{transform:`translateX(${104*d}%)`},{transform:'none'}],850)],
+ fan:(o,w,d)=>{o.style.transformOrigin=w.style.transformOrigin='50% 160%';return[A(o,[{transform:'none'},{transform:`rotate(${-60*d}deg)`}],950),A(w,[{transform:`rotate(${60*d}deg)`},{transform:'none'}],950)]},
+ blinds:(o,w)=>cut(w,7,1,(q,x)=>A(q,[{transform:`translateY(${x%2?101:-101}%)`},{transform:'none'}],850,{delay:x*55})),
+ tiles:(o,w)=>cut(w,4,6,(q,x,y)=>A(q,[{transform:'scale(0) rotate(-40deg)'},{transform:'none'}],480,{delay:(x+y)*70,easing:O})),
+ sun:(o,w)=>[A(w,[{clipPath:'circle(0% at 50% 100%)'},{clipPath:'circle(150% at 50% 100%)'}],1300,{easing:'ease-in-out'}),A(o,[{filter:'none'},{filter:'brightness(1.4) sepia(.7) saturate(2)'}],1300)],
+ flash:(o,w)=>{const f=document.createElement('div');f.dataset.tmp=1;f.style.cssText='position:absolute;inset:0;background:#fff';st.append(f);return[A(f,[{opacity:0},{opacity:1,offset:.18},{opacity:0}],900,{easing:'ease-out'}),A(w,[{opacity:0},{opacity:0,offset:.17},{opacity:1,offset:.18},{opacity:1}],900,{easing:'linear'}),A(w,[{transform:'scale(1.12)'},{transform:'none'}],900,{easing:O})]},
+ page:(o,w,d)=>{st.append(o);o.style.transformOrigin=d>0?'0 50%':'100% 50%';return[A(o,[{transform:'none',filter:'none'},{transform:`rotateY(${-100*d}deg)`,filter:'brightness(.4)'}],1050),A(w,[{filter:'brightness(.4)'},{filter:'none'}],1050)]},
+ diag:(o,w)=>[A(w,[{clipPath:'polygon(0 0,0 0,-60% 100%,-60% 100%)'},{clipPath:'polygon(0 0,170% 0,110% 100%,-60% 100%)'}],1000)],
+ zoom:(o,w)=>{st.append(o);return[A(o,[{transform:'none',opacity:1},{transform:'scale(3.2)',opacity:0}],950),A(w,[{transform:'scale(.6)'},{transform:'none'}],950,{easing:O})]},
+ bats:(o,w)=>[A(w,[{opacity:0},{opacity:0,offset:.35},{opacity:1,offset:.65},{opacity:1}],1400,{easing:'linear'}),...flakes(26,s=>{const z=R(60,190);s.innerHTML='<svg viewBox="0 0 100 50" width="'+z+'"><path fill="#12020c" d="M50 14l4-8 3 9c8 2 14-2 18-11 4 8 14 12 25 12-10 5-14 13-14 22-7-6-14-6-19 0-4-5-11-4-17 10-6-14-13-15-17-10-5-6-12-6-19 0 0-9-4-17-14-22 11 0 21-4 25-12 4 9 10 13 18 11l3-9z"/></svg>';s.style.top=R(70,110)+'%';s.kf=[{transform:'translateY(20vh)'},{transform:`translate(${R(-30,30)}vw,-150vh) rotate(${R(-30,30)}deg)`}]},1400)],
+ snow:(o,w)=>[A(w,[{opacity:0},{opacity:1}],1700,{easing:'ease-in-out'}),...flakes(90,s=>{const z=R(5,20);s.style.cssText+=`;top:-24px;width:${z}px;height:${z}px;border-radius:50%;background:#fff`;s.kf=[{transform:'none',opacity:1},{transform:`translate(${R(-12,12)}vw,110vh)`,opacity:.7}]},2100)]
+};
+function clean(w){for(const e of[...st.children])if(e!==w)e.remove();w.getAnimations().forEach(a=>a.cancel());w.style.cssText=w.dataset.base}
+function show(i){
+ if(busy){const b=busy;busy=null;clean(b)}
+ const d=i>=cur?1:-1,o=st.lastElementChild,w=layer(i);w.dataset.base=w.style.cssText;st.append(w);
+ $('pl').textContent=P[i][1];$('tx').textContent=P[i][2];
+ [...$('bar').children].forEach((e,k)=>e.classList.toggle('on',k<=i));
+ cur=i;$('pv').style.visibility=i?'':'hidden';pre(i+1);pre(i+2);pre(i-1);
+ if(!calm)for(const e of[$('pl'),$('tx')])e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,delay:250,fill:'backwards'});
+ if(!o)return;
+ if(calm){clean(w);return}
+ busy=w;const m=w.firstChild,go=()=>{if(busy!==w)return;const an=(T[P[i][3]]||T.iris)(o,w,d);w.style.opacity='';Promise.allSettled(an.map(a=>a.finished)).then(()=>{if(busy===w){busy=null;clean(w)}})};
+ w.style.opacity=0;let done=0;const once=()=>{if(!done){done=1;go()}};m.decode().then(once,once);setTimeout(once,2500);
+}
+function open_(i){auto=0;ps=[];num=[];$('intro').hidden=$('end').hidden=true;$('story').hidden=false;st.innerHTML='';busy=null;cur=-1;show(i)}
+function finish(){$('story').hidden=true;$('end').hidden=false;scrollTo(0,0);if(!calm){auto=1;for(let i=0;i<5;i++)setTimeout(rocket,i*220);setTimeout(()=>auto=0,8000);start()}}
+const next=()=>cur<P.length-1?show(cur+1):finish(),prev=()=>cur>0&&show(cur-1);
+$('nx').onclick=next;$('pv').onclick=prev;
+let x0=null;
+st.onpointerdown=e=>{x0=e.clientX};
+st.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)dx<0?next():prev();else e.clientX<innerWidth*.3?prev():next()};
+st.onpointercancel=()=>x0=null;
+addEventListener('keydown',e=>{if($('story').hidden)return;if(e.key=='ArrowRight')next();if(e.key=='ArrowLeft')prev()});
+
+// ----- фінал -----
+$('mos').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-label="${p[1]}"><img loading="lazy" src="img/t/${p[0]}.jpg" alt=""></button>`).join('');
+$('mos').onclick=e=>{const b=e.target.closest('button');if(b)open_(+b.dataset.i)};
+$('more').onclick=()=>{for(let i=0;i<6;i++)setTimeout(rocket,i*170)};
+$('again').onclick=()=>open_(0);
+pre(0);pre(1);
+}
+</script></body></html>
